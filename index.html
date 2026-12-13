@@ -53,6 +53,11 @@ li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:12.5px;text-align:center}
 .cta{background:linear-gradient(180deg,rgba(139,92,246,.12),rgba(139,92,246,0));border:1px solid rgba(139,92,246,.28);border-radius:16px;padding:22px;text-align:center;margin:8px 0 0}
 </style>
+<style id="rg-share">
+.rg-share{display:block;margin:16px auto 0;background:#14141d;border:1px solid #262638;color:#f3f4f8;
+  font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:12px;cursor:pointer;font-family:inherit}
+.rg-share:active{transform:scale(.98)}
+</style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><span class="logo">✦</span> RemoveGen</div></div></header>
@@ -118,5 +123,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
   © <span id="yr">2026</span> RemoveGen
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<button class="rg-share" type="button" data-rg-share>Share</button>
+<script>
+(function(){
+  var b=document.querySelector('[data-rg-share]');
+  if(!b) return;
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var d={title:'RemoveGen — Free AI Watermark Remover',text:'Remove the AI watermark from Gemini, Veo & Nano Banana files — free, on-device.',url:location.href.split('#')[0]};
+    if(navigator.share){ navigator.share(d).catch(function(){}); }
+    else { navigator.clipboard&&navigator.clipboard.writeText(d.url); b.textContent='Link copied'; setTimeout(function(){ b.textContent='Share'; },1500); }
+  });
+})();
+</script>
 </body>
 </html>
