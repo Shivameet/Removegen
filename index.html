@@ -100,7 +100,39 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
     </ul>
   </section>
 
-  <section id="faq">
+  <section id="demo" style="padding:26px 0;border-top:1px solid var(--line)">
+  <h2>Before &amp; After</h2>
+  <p style="color:var(--mut);font-size:14px;margin:0 0 14px">Same photo — the sparkle watermark is removed. Drag the handle.</p>
+  <div id="baWrap" style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y">
+    <img id="baAfter" src="after.jpg" alt="Cleaned photo without watermark" style="display:block;width:100%;height:auto">
+    <div id="baClip" style="position:absolute;inset:0;width:60%;overflow:hidden">
+      <img id="baBefore" src="before.jpg" alt="Original photo with AI sparkle watermark" style="display:block;width:100%;height:auto">
+    </div>
+    <div id="baLine" style="position:absolute;top:0;bottom:0;left:60%;width:2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.6)"></div>
+    <div id="baKnob" style="position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#8b5cf6;border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.5)">↔</div>
+    <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px">BEFORE</span>
+    <span style="position:absolute;top:10px;right:10px;background:rgba(139,92,246,.85);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px">AFTER</span>
+  </div>
+  <script>
+  (function(){
+    var wrap=document.getElementById('baWrap'),clip=document.getElementById('baClip'),
+        line=document.getElementById('baLine'),knob=document.getElementById('baKnob');
+    function set(p){ p=Math.max(2,Math.min(98,p)); clip.style.width=p+'%'; line.style.left=p+'%'; knob.style.left=p+'%'; }
+    var drag=false;
+    function move(e){ if(!drag) return; var r=wrap.getBoundingClientRect();
+      var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; set(x/r.width*100); e.preventDefault(); }
+    function start(e){ drag=true; move(e); }
+    function end(){ drag=false; }
+    wrap.addEventListener('mousedown',start); window.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+    wrap.addEventListener('touchstart',start,{passive:true}); wrap.addEventListener('touchmove',move,{passive:false}); window.addEventListener('touchend',end);
+    // one-time auto demo
+    var t=0, dir=1;
+    var iv=setInterval(function(){ t+=dir*2.2; if(t>=82){t=82;dir=-1;} if(t<=18){t=18;dir=1;clearInterval(iv);setTimeout(function(){ set(60); },400); return;} set(t); },16);
+    wrap.addEventListener('pointerdown',function(){ clearInterval(iv); },{once:true});
+  })();
+  </script>
+</section>
+<section id="faq">
     <h2>Frequently asked questions</h2>
     <div class="faq"><h3>Does RemoveGen work on AI images and videos?</h3><p>Yes — both, landscape and portrait. Videos are currently limited to 12 seconds.</p></div>
     <div class="faq"><h3>Is my file uploaded to a server?</h3><p>No. Everything runs inside your browser. Nothing is uploaded, transmitted or stored anywhere else.</p></div>
