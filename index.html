@@ -78,28 +78,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
     </div>
   </div>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><b>1. Choose your file</b><br>Pick the AI image or video you want to clean. Use the original file downloaded from the AI app for best results.</div>
-      <div class="step"><b>2. Let it scan</b><br>RemoveGen finds the sparkle watermark area and rebuilds the pixels underneath — inside your browser, on your own device.</div>
-      <div class="step"><b>3. Save your file</b><br>Download the cleaned file. Same resolution, no re-compression, audio kept.</div>
-    </div>
-  </section>
-
-  <section id="what">
-    <h2>What RemoveGen does — and does not do</h2>
-    <p>RemoveGen removes the <strong>visible corner sparkle watermark</strong> from AI-generated media. It works on images and videos from Gemini, Veo, Omni Flash in Google Flow, and Nano Banana.</p>
-    <p>It does <strong>not</strong> remove invisible provenance signals such as SynthID or Content Credentials (C2PA), which stay in the file. This is a cosmetic change — it does not alter what the content is or who owns it.</p>
-    <h3>Why on-device matters</h3>
-    <ul>
-      <li>Your file never leaves your phone or computer</li>
-      <li>No account, no login, no cloud processing</li>
-      <li>Works on Android, iPhone and desktop browsers</li>
-      <li>Free to use</li>
-    </ul>
-  </section>
-
   <section id="demo" style="padding:26px 0;border-top:1px solid var(--line)">
   <h2>Before &amp; After</h2>
   <p style="color:var(--mut);font-size:14px;margin:0 0 14px">Same photo — the sparkle watermark is removed. Drag the handle.</p>
@@ -131,7 +109,29 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
     wrap.addEventListener('pointerdown',function(){ clearInterval(iv); },{once:true});
   })();
   </script>
-</section>
+</section><section id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Choose your file</b><br>Pick the AI image or video you want to clean. Use the original file downloaded from the AI app for best results.</div>
+      <div class="step"><b>2. Let it scan</b><br>RemoveGen finds the sparkle watermark area and rebuilds the pixels underneath — inside your browser, on your own device.</div>
+      <div class="step"><b>3. Save your file</b><br>Download the cleaned file. Same resolution, no re-compression, audio kept.</div>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2>What RemoveGen does — and does not do</h2>
+    <p>RemoveGen removes the <strong>visible corner sparkle watermark</strong> from AI-generated media. It works on images and videos from Gemini, Veo, Omni Flash in Google Flow, and Nano Banana.</p>
+    <p>It does <strong>not</strong> remove invisible provenance signals such as SynthID or Content Credentials (C2PA), which stay in the file. This is a cosmetic change — it does not alter what the content is or who owns it.</p>
+    <h3>Why on-device matters</h3>
+    <ul>
+      <li>Your file never leaves your phone or computer</li>
+      <li>No account, no login, no cloud processing</li>
+      <li>Works on Android, iPhone and desktop browsers</li>
+      <li>Free to use</li>
+    </ul>
+  </section>
+
+  
 <section id="faq">
     <h2>Frequently asked questions</h2>
     <div class="faq"><h3>Does RemoveGen work on AI images and videos?</h3><p>Yes — both, landscape and portrait. Videos are currently limited to 12 seconds.</p></div>
